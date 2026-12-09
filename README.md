@@ -1,17 +1,16 @@
 # devlog
 
-![CI](https://github.com/RuppenthalJoaoVictor/devlog-cli/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/ruppenthalJVdev/devlog-cli/actions/workflows/ci.yml/badge.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Node](https://img.shields.io/badge/Node-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-42%20passing-brightgreen?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-CLI em **TypeScript** para registrar sessões de estudo e acompanhar a evolução no
-tempo — total de horas, média por sessão, distribuição por assunto e sequência de
-dias estudados.
+CLI em **TypeScript** para registrar sessões de estudo e acompanhar a evolução no tempo — total de horas, média por sessão, distribuição por assunto e sequência de dias estudados.
 
-Feito como projeto de portfólio para demonstrar TypeScript com tipagem estrita,
-testes unitários e boas práticas de CLI.
+Projeto de estudo para aprender TypeScript, testes unitários e CLIs.
+
+> **Nota honesta:** este projeto foi gerado com apoio de um agente de IA, para teste e estudo. TypeScript é um interesse pessoal meu, ainda em aprendizado — minha base hoje é JavaScript básico. Estou revisando e aprendendo cada parte dele.
 
 ## 📸 Exemplo de saída
 
@@ -23,7 +22,7 @@ $ devlog stats
 Total:        2h 45min em 3 sessões
 Média:        55min por sessão
 Dias ativos:  2
-Esta semana:  2h 45min
+Esta semana: 2h 45min
 Últimas 4sem: 2h 45min
 
 Por assunto:
@@ -39,11 +38,7 @@ Sequência atual: 2 dia(s) · recorde: 2 dia(s)
 
 ## 🎯 O problema que resolve
 
-"Eu estudei bastante essa semana?" é uma pergunta que quase ninguém consegue
-responder com precisão. Aplicativos de produtividade pedem login, cobram
-assinatura e exigem preencher formulários. O `devlog` registra em um comando e
-responde na hora, offline, com os dados em um arquivo de texto legível no seu
-próprio computador.
+"Eu estudei bastante essa semana?" é uma pergunta que quase ninguém consegue responder com precisão. Aplicativos de produtividade pedem login, cobram assinatura e exigem preencher formulários. O `devlog` registra em um comando e responde na hora, offline, com os dados em um arquivo de texto legível no seu próprio computador.
 
 ## ✨ Funcionalidades
 
@@ -93,7 +88,7 @@ devlog-cli/
 
 ```bash
 # Clone e entre na pasta
-git clone https://github.com/RuppenthalJoaoVictor/devlog-cli.git
+git clone https://github.com/ruppenthalJVdev/devlog-cli.git
 cd devlog-cli
 
 # Instale as dependências
@@ -139,8 +134,7 @@ devlog remove 3
 devlog where
 ```
 
-Os dados são gravados em `~/.devlog/sessions.json`. Para usar outro caminho
-(útil em testes e sandboxes), defina a variável de ambiente:
+Os dados são gravados em `~/.devlog/sessions.json`. Para usar outro caminho (útil em testes e sandboxes), defina a variável de ambiente:
 
 ```bash
 DEVLOG_PATH=/caminho/meu/arquivo.json devlog stats
@@ -157,23 +151,12 @@ npm run build      # compila para dist/
 
 ## 🧠 Decisões de projeto
 
-- **JSON em vez de SQLite.** O formato é legível, versionável com o Git e
-  dispensa dependência nativa — importante para um CLI que precisa instalar
-  rápido. O schema versionado (`version: 1`) deixa a migração para outro
-  formato trivial depois.
-- **Escrita atômica.** Os dados são escritos em `arquivo.tmp` e depois
-  renomeados com `rename`, que é atômico no mesmo filesystem. Um `Ctrl+C` no
-  meio da escrita não corrompe o histórico.
-- **Datas em `YYYY-MM-DD` local, nunca em UTC.** Se as Midnight UTC, uma sessão
-  das 22h de um dia cairia no relatório do dia seguinte.
-- **Estatísticas como funções puras.** `stats.ts` não toca em disco nem no
-  relógio: recebe sessões e devolve o resultado, com a data de referência
-  injetada por parâmetro. É o que torna os testes determinísticos.
-- **Streak tolerante a um dia de folga.** Se você não estudou hoje, mas estudou
-  ontem, a sequência continua — zerar por não ter estudado *ainda* seria
-  desincentivar, e não medir progresso.
-- **Erros tratados explicitamente.** Entradas inválidas saem com código 1 e
-  mensagem legível, em vez de stack trace.
+- **JSON em vez de SQLite.** O formato é legível, versionável com o Git e dispensa dependência nativa — importante para um CLI que precisa instalar rápido. O schema versionado (`version: 1`) deixa a migração para outro formato trivial depois.
+- **Escrita atômica.** Os dados são escritos em `arquivo.tmp` e depois renomeados com `rename`, que é atômico no mesmo filesystem. Um `Ctrl+C` no meio da escrita não corrompe o histórico.
+- **Datas em `YYYY-MM-DD` local, nunca em UTC.** Se as Midnight UTC, uma sessão das 22h de um dia cairia no relatório do dia seguinte.
+- **Estatísticas como funções puras.** `stats.ts` não toca em disco nem no relógio: recebe sessões e devolve o resultado, com a data de referência injetada por parâmetro. É o que torna os testes determinísticos.
+- **Streak tolerante a um dia de folga.** Se você não estudou hoje, mas estudou ontem, a sequência continua — zerar por não ter estudado *ainda* seria desincentivar, e não medir progresso.
+- **Erros tratados explicitamente.** Entradas inválidas saem com código 1 e mensagem legível, em vez de stack trace.
 
 ## 📄 Licença
 
@@ -181,4 +164,4 @@ Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
 
 ## 👤 Autor
 
-**João Victor Amaral Ruppenthal** — [@RuppenthalJoaoVictor](https://github.com/RuppenthalJoaoVictor)
+**João Victor Amaral Ruppenthal** — [@ruppenthalJVdev](https://github.com/ruppenthalJVdev)
